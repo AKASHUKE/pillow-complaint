@@ -1,0 +1,12 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+const title = "Your Pillow's Funniest One-Line Complaint About You";
+const limit = 200;
+const line = "You punch me flat, drool on me, then blame me for your neck, so I am filing for custody of the good side of the bed.";
+if (line.length > limit) throw new Error(title + " line too long: " + line.length + "/" + limit);
+if (line.trim() !== line || line.includes("\n") || !line) throw new Error("must be one unpadded line");
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(out, { recursive: true });
+writeFileSync(join(out, "entry.txt"), line + "\n");
+console.log(line);
+console.log(`(${line.length} chars)`);
