@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 const title = "Your Pillow's Funniest One-Line Complaint About You";
 const limit = 200;
-const line = "You punch me flat, drool on me, then blame me for your neck, so I am filing for custody of the good side of the bed.";
+const line = "You fluff me like a boxer, drool on me like a baby, then blame me for your neck \u2014 I'm keeping the cold side in the divorce.";
 if (line.length > limit) throw new Error(title + " line too long: " + line.length + "/" + limit);
 if (line.trim() !== line || line.includes("\n") || !line) throw new Error("must be one unpadded line");
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
